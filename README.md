@@ -4,7 +4,13 @@
 
 This repository is a plugin marketplace with one plugin, `costreveal`, for Claude Code and for OpenAI's Codex. It connects the agent to CostReveal's MCP server and adds skills that walk it through CostReveal's evidence. CostReveal answers only about figures and changes, and never reads your code: the agent reads your repository, with your own access.
 
-Any other AI tool that connects to remote MCP servers with OAuth, such as Cursor, Visual Studio Code or ChatGPT, reaches the same server and tools without this plugin, as [the MCP server docs](https://docs.costreveal.com/mcp-server) describe.
+| AI tool                                                      | Connects through                          | Skills |
+| :----------------------------------------------------------- | :---------------------------------------- | :----- |
+| Claude Code                                                  | This plugin                               | Yes    |
+| Codex                                                        | This plugin                               | Yes    |
+| Cursor, Visual Studio Code, ChatGPT and any other MCP client | CostReveal's MCP server, signed in as you | No     |
+
+The MCP server carries everything that matters: signing in as you, your role and your part of each project, and every tool, so every AI tool gets the same figures. This plugin adds skills, which take a question through those tools in the same order every time, ending at the commit; [the MCP server docs](https://docs.costreveal.com/mcp-server) set up every other tool.
 
 ## Install
 
