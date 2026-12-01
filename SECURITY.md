@@ -15,7 +15,7 @@ The plugin is two manifests, the address of CostReveal's MCP server and three sk
 
 ## Installing the genuine plugin
 
-Install only from `CostReveal/costreveal-claude`, and check the server in `.mcp.json` is `https://api.costreveal.com/api/v1/mcp`. CostReveal never asks for your password inside Claude Code: signing in always opens `costreveal.com` in your browser.
+Install only from `CostReveal/costreveal-agents`, and check the server in `.mcp.json` is `https://api.costreveal.com/api/v1/mcp`. CostReveal never asks for your password inside Claude Code: signing in always opens `costreveal.com` in your browser.
 
 ## Releases
 

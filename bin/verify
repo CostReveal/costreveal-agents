@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Checks the marketplace and its plugin as they ship: every manifest valid JSON, every skill named as
+# Checks the marketplace and its plugin as they ship: every manifest valid JSON, the Claude Code and
+# Agent Plugins manifests agreeing and naming one server, every skill named as
 # its directory and described, each tool a skill names one the MCP server in costreveal-platform has,
 # the server's address, Markdown formatted with the platform's Prettier, and no en or em dash.
 # Usage: bin/verify
@@ -13,11 +14,23 @@ import json, pathlib, re, sys
 platform = pathlib.Path(sys.argv[1])
 plugin = pathlib.Path('plugins/costreveal')
 problems = []
-for manifest in [pathlib.Path('.claude-plugin/marketplace.json'), plugin / '.claude-plugin/plugin.json', plugin / '.mcp.json']:
+for manifest in [pathlib.Path('.claude-plugin/marketplace.json'), plugin / '.claude-plugin/plugin.json', plugin / '.mcp.json', plugin / 'plugin.json', plugin / 'mcp.json']:
     try:
         json.loads(manifest.read_text())
     except (OSError, ValueError) as error:
         problems.append(f'{manifest}: {error}')
+claude = json.loads((plugin / '.claude-plugin/plugin.json').read_text())
+portable = json.loads((plugin / 'plugin.json').read_text())
+for key in ['name', 'version', 'license', 'description']:
+    if claude.get(key) != portable.get(key):
+        problems.append(f'plugin.json and .claude-plugin/plugin.json differ in {key}')
+if portable.get('$schema') != 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json':
+    problems.append('plugin.json must name the Agent Plugins manifest schema')
+agents_mcp = json.loads((plugin / 'mcp.json').read_text())
+if agents_mcp.get('$schema') != 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json':
+    problems.append('mcp.json must name the Agent Plugins MCP schema')
+if agents_mcp['mcpServers'].get('costreveal') != {'type': 'streamable-http', 'url': 'https://api.costreveal.com/api/v1/mcp'}:
+    problems.append('mcp.json: the costreveal server must be streamable-http at https://api.costreveal.com/api/v1/mcp')
 server = json.loads((plugin / '.mcp.json').read_text())['mcpServers']['costreveal']
 if server != {'type': 'http', 'url': 'https://api.costreveal.com/api/v1/mcp'}:
     problems.append('.mcp.json: the costreveal server must be http at https://api.costreveal.com/api/v1/mcp')
