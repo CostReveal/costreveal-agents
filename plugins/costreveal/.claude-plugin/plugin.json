@@ -9,7 +9,9 @@
     "url": "https://costreveal.com"
   },
   "homepage": "https://docs.costreveal.com/mcp-server",
+  "icon": ".claude-plugin/icon.png",
   "repository": "https://github.com/CostReveal/costreveal-agents",
+  "privacyPolicyUrl": "https://costreveal.com/privacy/",
   "license": "Apache-2.0",
   "keywords": ["finops", "cost", "anomalies", "mcp"]
 }

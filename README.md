@@ -66,17 +66,17 @@ Each skill uses only the MCP server's read only tools, listed in [the MCP server
 ## Requirements
 
 - A CostReveal account in an organization with connected spend.
-- Claude Code with plugin support.
+- Claude Code or Codex, each with plugin support.
 
 ## Developing
 
-The plugin carries two manifests over one set of skills: `.claude-plugin/plugin.json` and `.mcp.json`, which Claude Code reads, and `plugin.json` and `mcp.json` in the Agent Plugins format, which Codex reads; Codex also reads the marketplace in `.claude-plugin/marketplace.json`. `bin/verify` checks them: valid JSON, the two manifests naming the same plugin, version and license, both MCP files the same server, every skill named and described, every tool a skill names one the MCP server has, Markdown formatted with the platform's Prettier, and no en or em dash. Run it before every commit. `claude plugin validate .` and `claude plugin validate plugins/costreveal` check them as Claude Code reads them.
+The plugin carries two manifests over one set of skills: `.claude-plugin/plugin.json` and `.mcp.json`, which Claude Code reads, and `plugin.json` and `mcp.json` in the Agent Plugins format, which Codex reads; Codex also reads the marketplace in `.claude-plugin/marketplace.json`. The Claude Code manifest alone carries the plugin's icon, `.claude-plugin/icon.png`, CostReveal's mark at 1024 pixels square on a transparent ground, and its privacy policy's address, as the Agent Plugins format has no field for either. `bin/verify` checks them: valid JSON, the two manifests naming the same plugin, version and license, both MCP files the same server, every skill named and described, every tool a skill names one the MCP server has, Markdown formatted with the platform's Prettier, and no en or em dash. Run it before every commit. `claude plugin validate .` and `claude plugin validate plugins/costreveal` check them as Claude Code reads them.
 
 Change a skill's tool names only together with the MCP server's tools in `costreveal-platform`, and raise `version` in both of `plugins/costreveal`'s manifests with every release, as installed copies stay on the version they have until it changes.
 
 ## Security and contributing
 
-See [SECURITY.md](SECURITY.md) for what the plugin can do and how to report a vulnerability, and [CONTRIBUTING.md](CONTRIBUTING.md) for changes.
+See [SECURITY.md](SECURITY.md) for what the plugin can do and how to report a vulnerability, [CostReveal's privacy policy](https://costreveal.com/privacy/) for the data the MCP server handles, and [CONTRIBUTING.md](CONTRIBUTING.md) for changes.
 
 ## License
 
