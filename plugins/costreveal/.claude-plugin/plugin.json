@@ -1,0 +1,15 @@
+{
+  "name": "costreveal",
+  "displayName": "CostReveal",
+  "version": "1.0.0",
+  "description": "Ask CostReveal what AI, cloud and API spend is for, and trace a cost spike through what moved and what changed to the commit in your repository.",
+  "author": {
+    "name": "CostReveal",
+    "email": "support@costreveal.com",
+    "url": "https://costreveal.com"
+  },
+  "homepage": "https://docs.costreveal.com/mcp-server",
+  "repository": "https://github.com/CostReveal/costreveal-claude",
+  "license": "Apache-2.0",
+  "keywords": ["finops", "cost", "anomalies", "mcp"]
+}

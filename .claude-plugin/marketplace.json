@@ -1,0 +1,19 @@
+{
+  "name": "costreveal",
+  "description": "CostReveal's plugins for Claude Code: what AI, cloud and API spend is for, and why it moved.",
+  "owner": {
+    "name": "CostReveal",
+    "email": "support@costreveal.com",
+    "url": "https://costreveal.com"
+  },
+  "plugins": [
+    {
+      "name": "costreveal",
+      "source": "./plugins/costreveal",
+      "description": "Ask CostReveal what spend is for, and trace a cost spike to the commit, from Claude Code.",
+      "category": "productivity",
+      "tags": ["finops", "cost", "mcp", "anomalies"],
+      "license": "Apache-2.0"
+    }
+  ]
+}

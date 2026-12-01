@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Checks the marketplace and its plugin as they ship: every manifest valid JSON, every skill named as
+# its directory and described, each tool a skill names one the MCP server in costreveal-platform has,
+# the server's address, Markdown formatted with the platform's Prettier, and no en or em dash.
+# Usage: bin/verify
+set -euo pipefail
+cd "$(dirname "$0")/.."
+PLATFORM_DIR="${PLATFORM_DIR:-../costreveal-platform}"
+
+python3 -I - "$PLATFORM_DIR" <<'PY'
+import json, pathlib, re, sys
+
+platform = pathlib.Path(sys.argv[1])
+plugin = pathlib.Path('plugins/costreveal')
+problems = []
+for manifest in [pathlib.Path('.claude-plugin/marketplace.json'), plugin / '.claude-plugin/plugin.json', plugin / '.mcp.json']:
+    try:
+        json.loads(manifest.read_text())
+    except (OSError, ValueError) as error:
+        problems.append(f'{manifest}: {error}')
+server = json.loads((plugin / '.mcp.json').read_text())['mcpServers']['costreveal']
+if server != {'type': 'http', 'url': 'https://api.costreveal.com/api/v1/mcp'}:
+    problems.append('.mcp.json: the costreveal server must be http at https://api.costreveal.com/api/v1/mcp')
+
+tools_file = platform / 'apps/api/src/modules/mcp/mcp-tools.ts'
+known = set(re.findall(r"name: '([a-z_]+)'", tools_file.read_text())) if tools_file.exists() else None
+if known is None:
+    print(f'Skipping the tool check: {tools_file} is not here', file=sys.stderr)
+for skill in sorted((plugin / 'skills').glob('*/SKILL.md')):
+    text = skill.read_text()
+    front = re.match(r'^---\n(.*?)\n---\n', text, re.S)
+    fields = dict(re.findall(r'^(\w[\w-]*): (.+)$', front.group(1), re.M)) if front else {}
+    if fields.get('name') != skill.parent.name:
+        problems.append(f'{skill}: name must be {skill.parent.name}')
+    if len(fields.get('description', '')) < 40:
+        problems.append(f'{skill}: describe when Claude should use it')
+    if known is not None:
+        named = set(re.findall(r'`((?:get|list|explore|explain)_[a-z_]+)`', text))
+        for tool in sorted(named - known):
+            problems.append(f'{skill}: names {tool}, which the MCP server does not have')
+if problems:
+    print('\n'.join(problems), file=sys.stderr)
+    sys.exit(1)
+PY
+
+"$PLATFORM_DIR/node_modules/.bin/prettier" --config "$PLATFORM_DIR/.prettierrc.json" \
+  --log-level warn --check ./*.md 'plugins/**/*.md' '.claude-plugin/*.json' 'plugins/**/*.json'
+if git grep -nIP --untracked '[\x{2013}\x{2014}]'; then
+  echo "Replace each en or em dash above" >&2
+  exit 1
+fi
+echo "Every check passes"

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "costreveal": { "type": "http", "url": "https://api.costreveal.com/api/v1/mcp" }
+  }
+}
