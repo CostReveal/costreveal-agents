@@ -21,12 +21,12 @@ The MCP server carries everything that matters: signing in as you, your role and
 /plugin install costreveal@costreveal
 ```
 
-Then run `/mcp`, choose **costreveal**, and sign in. From a shell:
+Then run `/mcp`, choose **plugin:costreveal:costreveal**, as Claude Code names a plugin's server, and sign in. From a shell:
 
 ```sh
 claude plugin marketplace add CostReveal/costreveal-agents
 claude plugin install costreveal@costreveal
-claude mcp login costreveal
+claude mcp login plugin:costreveal:costreveal
 ```
 
 ### Codex
