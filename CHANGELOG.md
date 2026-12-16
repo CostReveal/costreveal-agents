@@ -4,7 +4,7 @@ Each release raises `version` in `plugins/costreveal/.claude-plugin/plugin.json`
 
 ## Unreleased
 
-- The README names Cursor Grok Build (formerly Cursor), as it was renamed on 2026-11-30.
+- The README names Grok Build among the AI tools that reach the MCP server.
 - The README says Codex's extension for Visual Studio Code shares the CLI's sign in, so where its MCP servers settings offer no Authenticate, `codex mcp login costreveal` in a terminal signs it in.
 - `investigate-spike` never calls a change or a commit the cause, likely or otherwise: it names each a lead, with what would confirm it, as a run on a real AWS bill had called a deploy the likely cause.
 
