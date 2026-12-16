@@ -19,6 +19,6 @@ CostReveal finds each anomaly, and states what drove it, what moved below the se
 ## Rules
 
 - Amounts are exact decimal strings. Quote them as given, and never add or round them as floating point numbers.
-- What changed is evidence matched by rules, never a cause CostReveal states, and the commit you propose is a lead for the person to confirm. Say so plainly.
+- What changed is evidence matched by rules, never a cause CostReveal states, and the commit you propose is a lead for the person to confirm. Say so plainly, and never call a change or a commit the cause, likely or otherwise: name it a lead, with what would confirm it.
 - Read only. Change nothing in the repository or in any cloud while investigating.
 - When a tool answers with an error, read what it says to correct and call again; do not guess figures.
