@@ -4,7 +4,7 @@ Each release raises `version` in `plugins/costreveal/.claude-plugin/plugin.json`
 
 ## Unreleased
 
-- The README says Codex's extension for Visual Studio Code signs in to the MCP server through `codex mcp login costreveal` in a terminal, as it offers no sign in of its own.
+- The README says Codex's extension for Visual Studio Code shares the CLI's sign in, so where its MCP servers settings offer no Authenticate, `codex mcp login costreveal` in a terminal signs it in.
 - `investigate-spike` never calls a change or a commit the cause, likely or otherwise: it names each a lead, with what would confirm it, as a run on a real AWS bill had called a deploy the likely cause.
 
 ## 1.0.0
