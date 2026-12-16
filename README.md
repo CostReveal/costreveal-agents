@@ -35,7 +35,7 @@ claude mcp login plugin:costreveal:costreveal
 codex plugin marketplace add CostReveal/costreveal-agents
 ```
 
-Then run `codex`, open `/plugins`, and install **costreveal** from the marketplace, and sign in with `codex mcp login costreveal`.
+Then run `codex`, open `/plugins`, and install **costreveal** from the marketplace, and sign in with `codex mcp login costreveal`. Codex's extension for Visual Studio Code reads the same settings, and offers no sign in of its own for an MCP server, so sign in with that command in a terminal, then start a new conversation for the tools to load.
 
 ### Signing in
 
